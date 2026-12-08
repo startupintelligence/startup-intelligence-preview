@@ -10,6 +10,13 @@
   function applyTheme(theme, save = false) {
     if (!allowed.has(theme)) theme = 'light';
     root.dataset.theme = theme;
+    const colorScheme = document.querySelector('meta[name="color-scheme"]') || (() => {
+      const meta = document.createElement('meta');
+      meta.name = 'color-scheme';
+      document.head.append(meta);
+      return meta;
+    })();
+    colorScheme.content = theme === 'light' || theme === 'forest' ? 'light' : 'dark';
     selector.value = theme;
     if (metaThemeColor) metaThemeColor.setAttribute('content', colors[theme]);
     if (save) { try { localStorage.setItem('si-theme', theme); } catch {} }
