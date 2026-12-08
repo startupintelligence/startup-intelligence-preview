@@ -10,11 +10,9 @@ html { scroll-behavior: smooth; }
 .service-card, .step-card { transition: transform var(--si-motion-base) var(--si-motion-ease), border-color var(--si-motion-base) ease, box-shadow var(--si-motion-base) ease; }
 .si-reveal-ready [data-si-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 520ms var(--si-motion-ease), transform 520ms var(--si-motion-ease); transition-delay: var(--si-reveal-delay, 0ms); }
 .si-reveal-ready [data-si-reveal].is-visible { opacity: 1; transform: none; }
-.si-stagger > [data-si-reveal]:nth-child(2) { --si-reveal-delay: 70ms; }
-.si-stagger > [data-si-reveal]:nth-child(3) { --si-reveal-delay: 140ms; }
-.si-stagger > [data-si-reveal]:nth-child(4) { --si-reveal-delay: 210ms; }
-.si-stagger > [data-si-reveal]:nth-child(5) { --si-reveal-delay: 280ms; }
-.si-stagger > [data-si-reveal]:nth-child(6) { --si-reveal-delay: 350ms; }
+@supports (transition-delay: calc((sibling-index() - 1) * 70ms)) {
+  .si-stagger > [data-si-reveal] { transition-delay: calc((sibling-index() - 1) * 70ms); }
+}
 .si-pressed { transform: scale(.98); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
