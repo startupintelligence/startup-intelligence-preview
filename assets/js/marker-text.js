@@ -69,7 +69,7 @@
     function reveal(){if(drawn)return;drawn=true;armed=false;render();requestAnimationFrame(()=>requestAnimationFrame(animate));}
     function reset(){clearTimeout(doneTimer);drawn=false;armed=false;root.classList.remove('marker-text-drawn');if(replay)replay.hidden=true;render();requestAnimationFrame(()=>requestAnimationFrame(()=>{drawn=true;animate();}));}
     if(replay)replay.addEventListener('click',reset);
-    measure();const remeasure=()=>{measure();if(drawn){armed=false;requestAnimationFrame(()=>requestAnimationFrame(animate));}};if('ResizeObserver'in window)new ResizeObserver(remeasure).observe(root);
+    measure();const remeasure=()=>{measure();if(drawn){root.querySelectorAll('.marker-pen').forEach(p=>{p.style.transition='none';p.setAttribute('stroke-dashoffset','0');});root.classList.add('marker-text-drawn');if(replay)replay.hidden=false;}};if('ResizeObserver'in window)new ResizeObserver(remeasure).observe(root);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(remeasure);
     if(reduced||!('IntersectionObserver'in window))reveal();else{const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){reveal();io.disconnect();}},{threshold:.08,rootMargin:'0px 0px -8% 0px'});io.observe(root);}
   });
